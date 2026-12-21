@@ -381,28 +381,115 @@
 //Napisz funkcję roznicaMaxMin(vector<int> liczby) (załóż niepusty wektor), 
 // która znajduje jednocześnie największą i najmniejszą liczbę i zwraca różnicę najwieksza - najmniejsza.
 
+//#include <iostream>
+//#include <vector>
+//using namespace std;
+//
+//int roznicaMaxMin(vector<int> liczby) {
+//	int Max = liczby[0];
+//	int Min = liczby[0];
+//	for (int i : liczby) {
+//		if (i < Min) {
+//			Min = i;
+//		}
+//		if (i > Max){
+//			Max = i;
+//		}
+//		
+//
+//		
+//	}
+//int roznica = Max - Min;
+//return roznica;
+//}
+//
+//int main() {
+//	cout << roznicaMaxMin({2,3,7,9});
+//}
+
+
+//Ciąg Fibonacciego to: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55... (każda kolejna liczba to suma dwóch poprzednich).
+// Napisz fibonacci(int n), przy założeniu fibonacci(0) = 0, fibonacci(1) = 1.
+
+//#include <iostream>
+//using namespace std;
+//
+//
+//
+//int fibonacci(int n) {
+//	if (n <= 1) {
+//		return n;
+//	}
+//	
+//	int a = 0;
+//	int b = 1;
+//	int nastepna = 0;
+//	for (int i = 2;i <= n;i++) {
+//		nastepna = a + b;
+//		a = b;
+//		b = nastepna;
+//	}
+//
+//	return b;
+//}
+//
+//
+//int main() {
+//	cout << fibonacci(10);
+//}
+
+//Napisz funkcję void rysujProstokat(int szerokosc, int wysokosc), która nic nie zwraca (używasz void, bez return), tylko wypisuje prostokąt z *.
+
+//#include <iostream>
+//using namespace std;
+//
+//void rysujProstokat(int szerokosc, int wysokosc) {
+//	char znak = '*';
+//	for (int i = 1;i <= szerokosc;i++){ //osobny int dla wysokosci i szerokosci!
+//		for (int j = 1;j <= wysokosc;j++) {
+//			cout << znak;
+//		}
+//		cout << endl; // wyswietlanie w petli
+//	}
+//	
+//}
+//
+//int main() {
+//	rysujProstokat(9, 8);
+//}
+
+//Napisz funkcję unikalne(vector<int> liczby), która zwraca nowy wektor bez duplikatów (w kolejności pierwszego pojawienia się).
+
 #include <iostream>
 #include <vector>
 using namespace std;
 
-int roznicaMaxMin(vector<int> liczby) {
-	int Max = liczby[0];
-	int Min = liczby[0];
-	for (int i : liczby) {
-		if (i < Min) {
-			Min = i;
+bool czyZawiera(vector<int> vec, int x) {
+	for (int liczba : vec) { //inna zmienna niz w wektorze!
+		if (liczba == x) {
+			return true;
 		}
-		if (i > Max){
-			Max = i;
-		}
-		
-
-		
 	}
-int roznica = Max - Min;
-return roznica;
+	return false;
+}
+
+vector<int> unikalne(vector<int> liczby){
+	vector<int> wynik;
+	for (int x : liczby) {
+		if (!czyZawiera(wynik, x)) { // jeśli wyniku jeszcze nie ma x
+			wynik.push_back(x);      // to go dodajemy
+		}
+	}
+	return wynik;
 }
 
 int main() {
-	cout << roznicaMaxMin({2,3,7,9});
+	vector<int> wynik = unikalne({ 1, 2, 4, 3, 2, 1, 4, 5, 3, 2, 4, 5 });
+
+	for (int x : wynik) {
+		cout << x << " ";
+	}
+	cout << endl;
+
+	return 0;
 }
